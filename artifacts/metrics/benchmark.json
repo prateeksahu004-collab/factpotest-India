@@ -1,0 +1,719 @@
+{
+  "generated_at": "2026-12-17T02:16:54Z",
+  "n_labelled": 400,
+  "protocol": "leave-one-protest-out cross-validation (10 folds, train on 9 protests, test on the unseen one)",
+  "models": {
+    "logreg_tfidf_word+char (deployed)": {
+      "accuracy": 0.61,
+      "macro_f1": 0.4023,
+      "fold_macro_f1_mean": 0.375,
+      "fold_macro_f1_std": 0.1365,
+      "per_class": {
+        "Oppose": {
+          "precision": 0.3556,
+          "recall": 0.2254,
+          "f1-score": 0.2759,
+          "support": 71.0
+        },
+        "Neutral": {
+          "precision": 0.2727,
+          "recall": 0.1385,
+          "f1-score": 0.1837,
+          "support": 65.0
+        },
+        "Support": {
+          "precision": 0.6801,
+          "recall": 0.8295,
+          "f1-score": 0.7474,
+          "support": 264.0
+        }
+      }
+    },
+    "complement_naive_bayes_tfidf": {
+      "accuracy": 0.6375,
+      "macro_f1": 0.4871,
+      "fold_macro_f1_mean": 0.4715,
+      "fold_macro_f1_std": 0.1288,
+      "per_class": {
+        "Oppose": {
+          "precision": 0.4545,
+          "recall": 0.3521,
+          "f1-score": 0.3968,
+          "support": 71.0
+        },
+        "Neutral": {
+          "precision": 0.3778,
+          "recall": 0.2615,
+          "f1-score": 0.3091,
+          "support": 65.0
+        },
+        "Support": {
+          "precision": 0.71,
+          "recall": 0.8068,
+          "f1-score": 0.7553,
+          "support": 264.0
+        }
+      }
+    },
+    "decision_tree_svd100": {
+      "accuracy": 0.365,
+      "macro_f1": 0.3354,
+      "fold_macro_f1_mean": 0.289,
+      "fold_macro_f1_std": 0.0723,
+      "per_class": {
+        "Oppose": {
+          "precision": 0.2197,
+          "recall": 0.4085,
+          "f1-score": 0.2857,
+          "support": 71.0
+        },
+        "Neutral": {
+          "precision": 0.2063,
+          "recall": 0.4,
+          "f1-score": 0.2723,
+          "support": 65.0
+        },
+        "Support": {
+          "precision": 0.6408,
+          "recall": 0.3447,
+          "f1-score": 0.4483,
+          "support": 264.0
+        }
+      }
+    },
+    "random_forest_svd100": {
+      "accuracy": 0.6675,
+      "macro_f1": 0.3041,
+      "fold_macro_f1_mean": 0.2946,
+      "fold_macro_f1_std": 0.0661,
+      "per_class": {
+        "Oppose": {
+          "precision": 0.6667,
+          "recall": 0.0282,
+          "f1-score": 0.0541,
+          "support": 71.0
+        },
+        "Neutral": {
+          "precision": 0.6667,
+          "recall": 0.0308,
+          "f1-score": 0.0588,
+          "support": 65.0
+        },
+        "Support": {
+          "precision": 0.6675,
+          "recall": 0.9962,
+          "f1-score": 0.7994,
+          "support": 264.0
+        }
+      }
+    },
+    "random_forest_embeddings": {
+      "accuracy": 0.66,
+      "macro_f1": 0.2651,
+      "fold_macro_f1_mean": 0.2613,
+      "fold_macro_f1_std": 0.0388,
+      "per_class": {
+        "Oppose": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 71.0
+        },
+        "Neutral": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 65.0
+        },
+        "Support": {
+          "precision": 0.66,
+          "recall": 1.0,
+          "f1-score": 0.7952,
+          "support": 264.0
+        }
+      }
+    },
+    "mlp_neural_net_embeddings": {
+      "accuracy": 0.5525,
+      "macro_f1": 0.3861,
+      "fold_macro_f1_mean": 0.3437,
+      "fold_macro_f1_std": 0.0717,
+      "per_class": {
+        "Oppose": {
+          "precision": 0.2651,
+          "recall": 0.3099,
+          "f1-score": 0.2857,
+          "support": 71.0
+        },
+        "Neutral": {
+          "precision": 0.2,
+          "recall": 0.1385,
+          "f1-score": 0.1636,
+          "support": 65.0
+        },
+        "Support": {
+          "precision": 0.6985,
+          "recall": 0.7197,
+          "f1-score": 0.709,
+          "support": 264.0
+        }
+      }
+    }
+  },
+  "nlp_preprocessing": {
+    "raw_text": {
+      "accuracy": 0.635,
+      "macro_f1": 0.4734,
+      "fold_macro_f1_mean": 0.461,
+      "fold_macro_f1_std": 0.1189,
+      "per_class": {
+        "Oppose": {
+          "precision": 0.4286,
+          "recall": 0.2958,
+          "f1-score": 0.35,
+          "support": 71.0
+        },
+        "Neutral": {
+          "precision": 0.3953,
+          "recall": 0.2615,
+          "f1-score": 0.3148,
+          "support": 65.0
+        },
+        "Support": {
+          "precision": 0.7013,
+          "recall": 0.8182,
+          "f1-score": 0.7552,
+          "support": 264.0
+        }
+      }
+    },
+    "spacy_lemmas_no_stopwords": {
+      "accuracy": 0.6075,
+      "macro_f1": 0.4317,
+      "fold_macro_f1_mean": 0.4006,
+      "fold_macro_f1_std": 0.12,
+      "per_class": {
+        "Oppose": {
+          "precision": 0.3871,
+          "recall": 0.338,
+          "f1-score": 0.3609,
+          "support": 71.0
+        },
+        "Neutral": {
+          "precision": 0.25,
+          "recall": 0.1538,
+          "f1-score": 0.1905,
+          "support": 65.0
+        },
+        "Support": {
+          "precision": 0.7013,
+          "recall": 0.7917,
+          "f1-score": 0.7438,
+          "support": 264.0
+        }
+      }
+    },
+    "nltk_snowball_stems": {
+      "accuracy": 0.615,
+      "macro_f1": 0.4164,
+      "fold_macro_f1_mean": 0.3995,
+      "fold_macro_f1_std": 0.1122,
+      "per_class": {
+        "Oppose": {
+          "precision": 0.3673,
+          "recall": 0.2535,
+          "f1-score": 0.3,
+          "support": 71.0
+        },
+        "Neutral": {
+          "precision": 0.2564,
+          "recall": 0.1538,
+          "f1-score": 0.1923,
+          "support": 65.0
+        },
+        "Support": {
+          "precision": 0.6987,
+          "recall": 0.8258,
+          "f1-score": 0.7569,
+          "support": 264.0
+        }
+      }
+    }
+  },
+  "random_forest_top_features": [
+    {
+      "term": "the",
+      "importance": 0.0121
+    },
+    {
+      "term": "drama",
+      "importance": 0.0086
+    },
+    {
+      "term": "and",
+      "importance": 0.0076
+    },
+    {
+      "term": "oh",
+      "importance": 0.0074
+    },
+    {
+      "term": "great",
+      "importance": 0.0073
+    },
+    {
+      "term": "oh great",
+      "importance": 0.0066
+    },
+    {
+      "term": "to",
+      "importance": 0.0065
+    },
+    {
+      "term": "november",
+      "importance": 0.0065
+    },
+    {
+      "term": "on",
+      "importance": 0.0059
+    },
+    {
+      "term": "was",
+      "importance": 0.0057
+    },
+    {
+      "term": "of",
+      "importance": 0.0056
+    },
+    {
+      "term": "both",
+      "importance": 0.0052
+    },
+    {
+      "term": "another",
+      "importance": 0.005
+    },
+    {
+      "term": "ongoing",
+      "importance": 0.0049
+    },
+    {
+      "term": "that",
+      "importance": 0.0049
+    }
+  ],
+  "dimensionality": {
+    "tfidf_svd100_explained_variance": 0.4729,
+    "embedding_pca": {
+      "dims": 384,
+      "components_for_90pct_variance": 118,
+      "variance_first_2_components": 0.1327
+    }
+  },
+  "bayesian_stance_mix": {
+    "prior": "Dirichlet(1, 1, 1)",
+    "overall": {
+      "n": 400,
+      "prior": 1.0,
+      "shares": {
+        "Oppose": {
+          "mean": 0.1787,
+          "ci95": [
+            0.1429,
+            0.2175
+          ]
+        },
+        "Neutral": {
+          "mean": 0.1638,
+          "ci95": [
+            0.1293,
+            0.2014
+          ]
+        },
+        "Support": {
+          "mean": 0.6576,
+          "ci95": [
+            0.6106,
+            0.7031
+          ]
+        }
+      },
+      "p_support_majority": 1.0,
+      "p_support_gt_oppose": 1.0
+    },
+    "by_protest": {
+      "1": {
+        "title": "Farm Laws Protest — Repeal of 3 Agricultural Acts",
+        "n": 40,
+        "prior": 1.0,
+        "shares": {
+          "Oppose": {
+            "mean": 0.2791,
+            "ci95": [
+              0.1572,
+              0.4204
+            ]
+          },
+          "Neutral": {
+            "mean": 0.2093,
+            "ci95": [
+              0.103,
+              0.3412
+            ]
+          },
+          "Support": {
+            "mean": 0.5116,
+            "ci95": [
+              0.3642,
+              0.6581
+            ]
+          }
+        },
+        "p_support_majority": 0.5612,
+        "p_support_gt_oppose": 0.9603
+      },
+      "2": {
+        "title": "NEET Paper Leak Protest — Students Demand Justice",
+        "n": 40,
+        "prior": 1.0,
+        "shares": {
+          "Oppose": {
+            "mean": 0.1395,
+            "ci95": [
+              0.0543,
+              0.2563
+            ]
+          },
+          "Neutral": {
+            "mean": 0.2093,
+            "ci95": [
+              0.103,
+              0.3412
+            ]
+          },
+          "Support": {
+            "mean": 0.6512,
+            "ci95": [
+              0.5045,
+              0.7845
+            ]
+          }
+        },
+        "p_support_majority": 0.9782,
+        "p_support_gt_oppose": 0.9999
+      },
+      "3": {
+        "title": "Agnipath Scheme Protest — Youth Against Military Recruitment Changes",
+        "n": 40,
+        "prior": 1.0,
+        "shares": {
+          "Oppose": {
+            "mean": 0.3721,
+            "ci95": [
+              0.2357,
+              0.5197
+            ]
+          },
+          "Neutral": {
+            "mean": 0.2326,
+            "ci95": [
+              0.1205,
+              0.3681
+            ]
+          },
+          "Support": {
+            "mean": 0.3953,
+            "ci95": [
+              0.2563,
+              0.5436
+            ]
+          }
+        },
+        "p_support_majority": 0.0821,
+        "p_support_gt_oppose": 0.5703
+      },
+      "4": {
+        "title": "Wrestlers Protest — Indian Athletes Demand Action Against WFI Chief",
+        "n": 40,
+        "prior": 1.0,
+        "shares": {
+          "Oppose": {
+            "mean": 0.1395,
+            "ci95": [
+              0.0543,
+              0.2563
+            ]
+          },
+          "Neutral": {
+            "mean": 0.2326,
+            "ci95": [
+              0.1205,
+              0.3681
+            ]
+          },
+          "Support": {
+            "mean": 0.6279,
+            "ci95": [
+              0.4803,
+              0.7643
+            ]
+          }
+        },
+        "p_support_majority": 0.9558,
+        "p_support_gt_oppose": 0.9999
+      },
+      "5": {
+        "title": "Sonam Wangchuk Ladakh Statehood Hunger Strike",
+        "n": 40,
+        "prior": 1.0,
+        "shares": {
+          "Oppose": {
+            "mean": 0.1395,
+            "ci95": [
+              0.0543,
+              0.2563
+            ]
+          },
+          "Neutral": {
+            "mean": 0.2558,
+            "ci95": [
+              0.1386,
+              0.3945
+            ]
+          },
+          "Support": {
+            "mean": 0.6047,
+            "ci95": [
+              0.4564,
+              0.7437
+            ]
+          }
+        },
+        "p_support_majority": 0.9179,
+        "p_support_gt_oppose": 0.9999
+      },
+      "6": {
+        "title": "CAA Protests — Against Citizenship Amendment Act",
+        "n": 40,
+        "prior": 1.0,
+        "shares": {
+          "Oppose": {
+            "mean": 0.2326,
+            "ci95": [
+              0.1205,
+              0.3681
+            ]
+          },
+          "Neutral": {
+            "mean": 0.1395,
+            "ci95": [
+              0.0543,
+              0.2563
+            ]
+          },
+          "Support": {
+            "mean": 0.6279,
+            "ci95": [
+              0.4803,
+              0.7643
+            ]
+          }
+        },
+        "p_support_majority": 0.9558,
+        "p_support_gt_oppose": 0.9981
+      },
+      "7": {
+        "title": "Delhi Air Pollution Protest — Right to Breathe Clean Air",
+        "n": 40,
+        "prior": 1.0,
+        "shares": {
+          "Oppose": {
+            "mean": 0.1628,
+            "ci95": [
+              0.0697,
+              0.2854
+            ]
+          },
+          "Neutral": {
+            "mean": 0.1395,
+            "ci95": [
+              0.0543,
+              0.2563
+            ]
+          },
+          "Support": {
+            "mean": 0.6977,
+            "ci95": [
+              0.5542,
+              0.8238
+            ]
+          }
+        },
+        "p_support_majority": 0.996,
+        "p_support_gt_oppose": 1.0
+      },
+      "8": {
+        "title": "Manipur Violence Protest — Demand for Peace and Justice",
+        "n": 40,
+        "prior": 1.0,
+        "shares": {
+          "Oppose": {
+            "mean": 0.1395,
+            "ci95": [
+              0.0543,
+              0.2563
+            ]
+          },
+          "Neutral": {
+            "mean": 0.0233,
+            "ci95": [
+              0.0006,
+              0.0841
+            ]
+          },
+          "Support": {
+            "mean": 0.8372,
+            "ci95": [
+              0.7146,
+              0.9303
+            ]
+          }
+        },
+        "p_support_majority": 1.0,
+        "p_support_gt_oppose": 1.0
+      },
+      "9": {
+        "title": "Anti-Adani Protest — Demand for Parliamentary Investigation",
+        "n": 40,
+        "prior": 1.0,
+        "shares": {
+          "Oppose": {
+            "mean": 0.0233,
+            "ci95": [
+              0.0006,
+              0.0841
+            ]
+          },
+          "Neutral": {
+            "mean": 0.0465,
+            "ci95": [
+              0.0058,
+              0.1257
+            ]
+          },
+          "Support": {
+            "mean": 0.9302,
+            "ci95": [
+              0.8384,
+              0.985
+            ]
+          }
+        },
+        "p_support_majority": 1.0,
+        "p_support_gt_oppose": 1.0
+      },
+      "10": {
+        "title": "BEST Bus Workers Strike — Mumbai Transport Crisis",
+        "n": 40,
+        "prior": 1.0,
+        "shares": {
+          "Oppose": {
+            "mean": 0.2558,
+            "ci95": [
+              0.1386,
+              0.3945
+            ]
+          },
+          "Neutral": {
+            "mean": 0.2558,
+            "ci95": [
+              0.1386,
+              0.3945
+            ]
+          },
+          "Support": {
+            "mean": 0.4884,
+            "ci95": [
+              0.3419,
+              0.6358
+            ]
+          }
+        },
+        "p_support_majority": 0.4388,
+        "p_support_gt_oppose": 0.9644
+      }
+    }
+  },
+  "markov_stance_chain": {
+    "all_posts": {
+      "transitions": 414,
+      "transition_matrix": {
+        "Oppose": {
+          "Oppose": 0.3452,
+          "Neutral": 0.1667,
+          "Support": 0.4881
+        },
+        "Neutral": {
+          "Oppose": 0.2154,
+          "Neutral": 0.1538,
+          "Support": 0.6308
+        },
+        "Support": {
+          "Oppose": 0.1623,
+          "Neutral": 0.1509,
+          "Support": 0.6868
+        }
+      },
+      "stationary": {
+        "Oppose": 0.2087,
+        "Neutral": 0.1547,
+        "Support": 0.6367
+      },
+      "persistence_lift": {
+        "Oppose": 1.662,
+        "Neutral": 0.995,
+        "Support": 1.077
+      },
+      "independence_test": {
+        "chi2": 14.358,
+        "dof": 4,
+        "p_value": 0.0062347361743296465
+      }
+    },
+    "organic_only": {
+      "transitions": 390,
+      "transition_matrix": {
+        "Oppose": {
+          "Oppose": 0.25,
+          "Neutral": 0.2059,
+          "Support": 0.5441
+        },
+        "Neutral": {
+          "Oppose": 0.2154,
+          "Neutral": 0.1538,
+          "Support": 0.6308
+        },
+        "Support": {
+          "Oppose": 0.1518,
+          "Neutral": 0.1556,
+          "Support": 0.6926
+        }
+      },
+      "stationary": {
+        "Oppose": 0.1799,
+        "Neutral": 0.1644,
+        "Support": 0.6557
+      },
+      "persistence_lift": {
+        "Oppose": 1.393,
+        "Neutral": 0.938,
+        "Support": 1.055
+      },
+      "independence_test": {
+        "chi2": 6.213,
+        "dof": 4,
+        "p_value": 0.183773031874194
+      }
+    }
+  }
+}

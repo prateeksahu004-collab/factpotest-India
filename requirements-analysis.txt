@@ -1,0 +1,4 @@
+-r requirements.txt
+spacy>=3.8
+spacy-lookups-data>=1.0
+nltk>=3.9

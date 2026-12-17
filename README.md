@@ -58,6 +58,33 @@ agreement with the audit (Cohen's κ = 0.87).
 Classical models reach 0.54 on a random split but 0.40 on unseen protests (a domain-shift gap), so production uses the
 target-aware prompt.
 
+**Model benchmark** (`scripts/benchmark_models.py`): more model families on the same 400 audited labels, same
+leave-one-protest-out protocol.
+
+| Model | Features | Macro-F1 | Accuracy |
+|---|---|---|---|
+| Logistic regression (deployed classical model) | TF-IDF word+char | 0.40 | 61.0% |
+| **Complement naive Bayes** | TF-IDF word | **0.49** | 63.8% |
+| Decision tree | TF-IDF → truncated SVD (100 dims) | 0.34 | 36.5% |
+| Random forest | TF-IDF → truncated SVD (100 dims) | 0.30 | 66.8% |
+| Random forest | bge-small embeddings | 0.27 | 66.0% |
+| MLP neural network (1 hidden layer, 64 units) | bge-small embeddings | 0.39 | 55.3% |
+
+Random forests post the highest accuracy by mostly predicting the majority Support class, which is why macro-F1 is the
+headline metric. Text preprocessing did not help: word TF-IDF + logistic regression scores 0.47 on raw text, 0.43 on
+spaCy lemmas without stop words and 0.42 on NLTK Snowball stems, because negations, sarcasm ("oh great") and function
+words carry stance. Random-forest feature importances surface those cues ("drama", "oh great") and one artifact to watch
+("november", a date from the synthetic corpus). Truncated SVD to 100 dims keeps 47% of the TF-IDF variance; the 384-d
+embeddings need 118 PCA components for 90%.
+
+**Bayesian stance mix**: a Dirichlet(1, 1, 1) prior updated with each protest's labels gives the support share with a 95%
+credible interval, e.g. Anti-Adani 0.93 (0.84 to 0.99) and Agnipath 0.40 (0.26 to 0.54), the only protest where
+P(support > oppose) is close to a coin flip (0.57).
+
+**Markov chain of stance**: the stance of consecutive posts on a protest is not independent (chi-square = 14.4, p = 0.006;
+Oppose follows Oppose 1.66x more often than its base rate), but the dependence disappears once the 24 campaign posts are
+removed (p = 0.18), so the coordinated bursts, not organic conversation, create the runs.
+
 **Coordinated-campaign detection**: 24 planted copy-paste posts in 3 bursts among 424 opinions. Precision = recall = 1.00 for
 cosine thresholds 0.84–0.95. Removing the 3-hour time window drops precision to 0.57, so timing is the signal that
 separates campaigns from organic agreement. The same detector found **79.6%** of the retired v1 demo data had a near-duplicate,
@@ -103,9 +130,10 @@ flowchart LR
 | **AI safety** | Prompt-injection detection (Llama Prompt Guard 2) caps the score of manipulative inputs; policy-based moderation (gpt-oss-safeguard); user text is always treated as data |
 | **Explainability** | The score is a documented weighted combination of evidence, reasoning and civility, with per-claim verdicts, evidence snippets and flags ([`factprotest/scoring.py`](factprotest/scoring.py)) |
 | **Machine learning** | Stance classification: TF-IDF (word+char) + logistic regression vs sentence-embedding + logistic regression vs LLM zero-shot, evaluated with leave-one-protest-out CV. Topic discovery: KMeans on embeddings with k by silhouette, c-TF-IDF keywords, LLM labels. Coordinated-campaign detection: cosine near-duplicates within a time window → union-find clusters ([`factprotest/ml/`](factprotest/ml)) |
+| **Model benchmark** | Complement naive Bayes, decision tree, random forests and an MLP neural network vs the deployed logistic regression under leave-one-protest-out CV; truncated SVD and PCA for dimensionality reduction; spaCy and NLTK preprocessing ablation; random-forest feature importances; Bayesian (Dirichlet-multinomial) stance-mix estimates; first-order Markov chain of stance sequences ([`factprotest/ml/benchmark.py`](factprotest/ml/benchmark.py)) |
 | **Statistics** | Leik's ordinal polarization index, percentile-bootstrap 95% CIs, chi-square test of stance × state with Cramér's V, Kruskal–Wallis / Mann–Whitney audit of the scorer for stance bias with rank-biserial effect size ([`factprotest/analytics.py`](factprotest/analytics.py)) |
 | **Evaluation** | Reviewed 105-claim gold set, retrieval ablation incl. paraphrase robustness, verifier configurations incl. oracle evidence, end-to-end misinformation recall, stability across reruns ([`evals/`](evals)) |
-| **Engineering** | Repository pattern (Supabase / local JSONL), 27 offline unit tests with fake LLM clients, ruff, GitHub Actions CI, resumable batch jobs |
+| **Engineering** | Repository pattern (Supabase / local JSONL), 30 offline unit tests with fake LLM clients, ruff, GitHub Actions CI, resumable batch jobs |
 
 ## App pages
 
@@ -145,6 +173,7 @@ python scripts/score_corpus.py         # full pipeline over the corpus (resumabl
 python scripts/build_gold_claims.py    # draft gold claims (then review)
 python scripts/train_models.py         # stance, topics, coordination
 python scripts/run_evals.py retrieval  # also: paraphrase, verify, endtoend, consistency, summary
+pip install -r requirements-analysis.txt && python scripts/benchmark_models.py  # extra models, Bayesian, Markov
 ```
 
 ## Repository layout
@@ -152,7 +181,7 @@ python scripts/run_evals.py retrieval  # also: paraphrase, verify, endtoend, con
 ```
 factprotest/        core library: llm, prompts, schemas, factcheck, scoring, safety, agent, analytics, data
   rag/              chunking, embeddings, hybrid retriever
-  ml/               stance, topics, integrity (coordination)
+  ml/               stance, topics, integrity (coordination), benchmark (extra models, Bayesian, Markov)
 ui/                 Streamlit pages and components
 scripts/            KB build, corpus generation, scoring, training, evaluation, Supabase sync
 data/               knowledge base and corpus
